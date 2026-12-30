@@ -1,0 +1,14 @@
+dynamicpreprocessor C:\Snort\lib\snort_dynamicpreprocessor/sf_dce2.dll
+dynamicpreprocessor C:\Snort\lib\snort_dynamicpreprocessor/sf_dnp3.dll
+dynamicpreprocessor C:\Snort\lib\snort_dynamicpreprocessor/sf_dns.dll
+dynamicpreprocessor C:\Snort\lib\snort_dynamicpreprocessor/sf_ftptelnet.dll
+dynamicpreprocessor C:\Snort\lib\snort_dynamicpreprocessor/sf_gtp.dll
+dynamicpreprocessor C:\Snort\lib\snort_dynamicpreprocessor/sf_imap.dll
+dynamicpreprocessor C:\Snort\lib\snort_dynamicpreprocessor/sf_modbus.dll
+dynamicpreprocessor C:\Snort\lib\snort_dynamicpreprocessor/sf_pop.dll
+dynamicpreprocessor C:\Snort\lib\snort_dynamicpreprocessor/sf_reputation.dll
+dynamicpreprocessor C:\Snort\lib\snort_dynamicpreprocessor/sf_sdf.dll
+dynamicpreprocessor C:\Snort\lib\snort_dynamicpreprocessor/sf_sip.dll
+dynamicpreprocessor C:\Snort\lib\snort_dynamicpreprocessor/sf_smtp.dll
+dynamicpreprocessor C:\Snort\lib\snort_dynamicpreprocessor/sf_ssh.dll
+dynamicpreprocessor C:\Snort\lib\snort_dynamicpreprocessor/sf_ssl.dll
