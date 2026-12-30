@@ -1,0 +1,16 @@
+sudo apt install -y squid
+
+sudo nano /etc/squid/squid.conf
+
+acl shuhari_users dstdomain <squid_ip>
+http_access allow shuhari_users
+http_port 3128 accel defaultsite=<squid_ip> vhost
+cache_peer <apache_ip> parent 80 0 no-query originserver name=<line_name>
+cache_peer_access <line_name> allow shuhari_users
+cache_peer_access shuhari deny all
+
+sudo systemctl restart squid
+sudo systemctl status squid
+
+
+install apache in second machine

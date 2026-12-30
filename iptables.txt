@@ -1,0 +1,112 @@
+IPTABLES SSH FIREWALL CONFIGURATION
+=================================
+
+Example network details:
+- Blocked IP: 192.168.1.100
+- Allowed IP: 192.168.1.50
+- IP allowed with MAC verification: 192.168.1.60
+- Example MAC address: AA:BB:CC:DD:EE:FF
+- SSH port: 22
+
+IMPORTANT:
+Replace the example MAC address with the actual MAC address of your device.
+Run these steps from the local machine/console if possible. Firewall rules can
+block your remote SSH session. The commands below assume the INPUT chain is
+being used and that no earlier rule overrides these rules.
+
+1. Check the SSH service status.
+
+   sudo systemctl status ssh
+
+2. Start the SSH service.
+
+   sudo systemctl start ssh
+
+3. Validate the SSH server configuration.
+
+   sudo sshd -t
+
+   If this reports "no hostkeys available", generate the missing host keys:
+
+   sudo ssh-keygen -A
+
+   Then validate again:
+
+   sudo sshd -t
+
+4. Check the existing INPUT firewall rules.
+
+   sudo iptables -L INPUT -n -v --line-numbers
+
+5. Allow SSH connections from 192.168.1.50.
+
+   sudo iptables -I INPUT 1 -p tcp -s 192.168.1.50 --dport 22 -j ACCEPT
+
+6. Allow SSH connections from 192.168.1.60 only when its MAC address matches.
+
+   sudo iptables -I INPUT 2 -p tcp -s 192.168.1.60 -m mac --mac-source AA:BB:CC:DD:EE:FF --dport 22 -j ACCEPT
+
+   Note: MAC matching works only for devices on the same local Layer-2 network.
+   It cannot identify a device's original MAC address across a router.
+
+7. Drop SSH connections from 192.168.1.100.
+
+   sudo iptables -I INPUT 3 -p tcp -s 192.168.1.100 --dport 22 -j DROP
+
+8. Drop all other incoming SSH connections.
+
+   sudo iptables -A INPUT -p tcp --dport 22 -j DROP
+
+   The ACCEPT rules must be evaluated before this final DROP rule. If your
+   INPUT chain already contains earlier broad rules, inspect and account for
+   them before applying this configuration.
+
+9. Display the configured firewall rules.
+
+   sudo iptables -L INPUT -n -v --line-numbers
+
+10. Test SSH access from the allowed and blocked client devices.
+
+    From an allowed client:
+
+    ssh username@<debian-server-ip>
+
+    Replace "username" and "<debian-server-ip>" with the correct values.
+
+11. Delete one firewall rule if required.
+
+    First display the rule numbers:
+
+    sudo iptables -L INPUT -n -v --line-numbers
+
+    Then delete the required rule (replace N with its current line number):
+
+    sudo iptables -D INPUT N
+
+12. Remove all rules from the INPUT chain (optional; use with care).
+
+    sudo iptables -F INPUT
+
+    WARNING: This removes every INPUT-chain rule, not just the SSH rules.
+    It may expose services or change access to your machine.
+
+13. Install iptables-persistent to preserve rules after reboot (Debian).
+
+    sudo apt update
+    sudo apt install iptables-persistent
+
+14. Save the current firewall rules.
+
+    sudo netfilter-persistent save
+
+15. Verify that the SSH service is running.
+
+    sudo systemctl status ssh
+
+EXPECTED RESULT:
+- 192.168.1.50: SSH allowed.
+- 192.168.1.60: SSH allowed only if both IP and MAC match.
+- 192.168.1.100: SSH blocked.
+- All other source IP addresses: SSH blocked.
+
+END OF CONFIGURATION

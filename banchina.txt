@@ -1,0 +1,42 @@
+sudo apt-get install -y automake ca-certificates gcc libc6-dev libnet-cidr-lite-perl libtext-csv-xs-perl libxtables-dev linux-headers-$(uname -r) make pkg-config unzip wget xz-utils
+sudo which iptables
+sudo apt-get install iptables -y
+
+
+wget http://192.168.1.251/sw/security_tools/firewall/iptables/xtables-addons-3.26.tar.xz
+
+tar -xf xtables-addons-3.tar.xz
+
+cd xtables-addons-3
+
+sudo ./configure
+sudo make
+sudo make install
+
+ls -l /usr/local/libexec/xtables-addons/
+
+cd 
+
+mkdir xtables
+cd xtables
+
+/usr/local/libexec/xtables-addons/xt_geoip_dl
+ls -l
+
+sudo mkdir /usr/share/xt_geoip
+
+sudo /usr/local/libexec/xtables-addons/xt_geoip_build -D /usr/share/xt_geoip/ *.csv
+
+sudo iptables -m geoip -h
+
+sudo depmod -a
+
+sudo iptables -m geoip -h
+
+sudo iptables -A INPUT -m geoip --src-cc CN -j DROP
+
+sudo iptables -A INPUT -m geoip --src-cc CN -j LOG --log-level debug --log-prefix "| Kuch Bhi China |"
+
+sudo iptables -L
+
+sudo journalctl -f

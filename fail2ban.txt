@@ -1,0 +1,20 @@
+sudo apt install -y fail2ban iptables python3-systemd
+
+ls -l /etc/fail2ban/jail.conf
+sudo nano /etc/fail2ban/jail.local
+
+[sshd]  # Header section for SSH service
+backend = systemd
+enabled = true
+port = 22
+filter = sshd
+maxretry = 5
+bantime = 300
+
+sudo systemctl restart fail2ban
+sudo systemctl status fail2ban
+
+sudo fail2ban-client status
+sudo fail2ban-client status sshd
+
+sudo iptables -L
