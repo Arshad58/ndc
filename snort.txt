@@ -1,0 +1,8 @@
+getmac /fo csv /v
+snort -W
+snort i 2 -c c:\snort\etc\snort.conf -l c:\snort\log -A console
+
+my rules
+alert ip any any -> any any (msg:"hello"; sid:10000001; rev:1)
+
+pass icmp 192.168.22.0/24 any -> any any (msg:"Accept ICMP Echo Request"; itype:8; sid:10000002; rev:1;)
